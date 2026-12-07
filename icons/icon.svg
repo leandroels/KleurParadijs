@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd6ec"/>
+      <stop offset="1" stop-color="#d9e4ff"/>
+    </linearGradient>
+  </defs>
+  <!-- Volle achtergrond (veilig voor ronde/maskeerbare iconen) -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- Regenboog -->
+  <g fill="none" stroke-width="30" stroke-linecap="round">
+    <path d="M106,330 A150,150 0 0 1 406,330" stroke="#ff4d6d"/>
+    <path d="M136,330 A120,120 0 0 1 376,330" stroke="#ff9f1c"/>
+    <path d="M166,330 A90,90 0 0 1 346,330" stroke="#ffe14d"/>
+    <path d="M196,330 A60,60 0 0 1 316,330" stroke="#7bd389"/>
+    <path d="M226,330 A30,30 0 0 1 286,330" stroke="#4dabf7"/>
+  </g>
+  <!-- Wolkjes -->
+  <g fill="#fff" stroke="#3a2a4a" stroke-width="10" stroke-linejoin="round">
+    <path d="M70,360 a30,30 0 0 1 15,-55 a40,40 0 0 1 70,-20 a35,35 0 0 1 60,25 a27,27 0 0 1 15,50 Z"/>
+    <path d="M296,360 a30,30 0 0 1 15,-55 a40,40 0 0 1 70,-20 a35,35 0 0 1 60,25 a27,27 0 0 1 15,50 Z"/>
+  </g>
+  <!-- Hartje -->
+  <path d="M256,175 C226,150 196,168 205,195 C212,215 240,228 256,242 C272,228 300,215 307,195 C316,168 286,150 256,175 Z"
+        fill="#f783ac" stroke="#3a2a4a" stroke-width="10" stroke-linejoin="round"/>
+</svg>

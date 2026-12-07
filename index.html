@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ffd6ec">
+  <title>KleurParadijs</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- Startscherm: kies een categorie en een kleurplaat -->
+  <section id="home" class="screen active">
+    <header class="home-head">
+      <h1 class="logo">🎨 KleurParadijs</h1>
+      <button id="parent-btn" class="parent-btn" aria-label="Ouders (3 seconden vasthouden)">
+        <svg viewBox="0 0 36 36" class="hold-ring"><circle cx="18" cy="18" r="15"/></svg>
+        <span>⚙️</span>
+      </button>
+    </header>
+    <nav id="cat-bar" class="cat-bar"></nav>
+    <div id="page-grid" class="page-grid"></div>
+  </section>
+
+  <!-- Kleurscherm -->
+  <section id="paint" class="screen">
+    <nav class="tools">
+      <button class="tool" id="btn-home" aria-label="Terug">🏠</button>
+      <button class="tool mode active" data-mode="fill" aria-label="Vullen">🪣</button>
+      <button class="tool mode" data-mode="brush" aria-label="Kwast">🖌️</button>
+      <button class="tool mode" data-mode="eraser" aria-label="Gum">🧽</button>
+      <button class="tool" id="btn-undo" aria-label="Ongedaan maken">↩️</button>
+      <button class="tool" id="btn-clear" aria-label="Opnieuw">🗑️</button>
+    </nav>
+
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <canvas id="color-layer"></canvas>
+        <canvas id="line-layer"></canvas>
+      </div>
+    </div>
+
+    <div class="palette" id="palette"></div>
+  </section>
+
+  <!-- Ouderscherm (alleen via 3 seconden vasthouden) -->
+  <div id="parent" class="parent" hidden>
+    <div class="parent-panel">
+      <header class="parent-head">
+        <h2>Voor ouders</h2>
+        <button id="parent-close" class="btn">Sluiten</button>
+      </header>
+
+      <section class="parent-section">
+        <h3>Kleurplaat toevoegen</h3>
+        <p class="hint">Kies een afbeelding of PDF (bijvoorbeeld een gedownloade kleurplaat) of maak een foto van een papieren kleurplaat.
+          De app maakt er dikke, gesloten lijnen van. Alleen voor eigen gebruik thuis.</p>
+        <label class="btn primary file-btn">
+          📷 Afbeelding, PDF of foto kiezen
+          <input id="import-file" type="file" accept="image/*,application/pdf,.pdf" hidden>
+        </label>
+
+        <div id="import-editor" class="import-editor" hidden>
+          <canvas id="import-preview"></canvas>
+          <div class="import-controls">
+            <div id="pdf-nav" class="row pdf-nav" hidden>
+              <button id="pdf-prev" class="btn" aria-label="Vorige pagina">‹</button>
+              <span id="pdf-page">Pagina 1 / 1</span>
+              <button id="pdf-next" class="btn" aria-label="Volgende pagina">›</button>
+            </div>
+            <label>Lijndikte <input id="imp-thick" type="range" min="0" max="7" value="3"></label>
+            <label>Gevoeligheid <input id="imp-sens" type="range" min="5" max="45" value="18"></label>
+            <button id="imp-rotate" class="btn">↻ Draaien</button>
+            <div class="row">
+              <button id="imp-cancel" class="btn">Annuleren</button>
+              <button id="imp-save" class="btn primary">Opslaan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="parent-section">
+        <h3>Mijn kleurplaten</h3>
+        <div id="custom-list" class="custom-list"></div>
+      </section>
+
+      <section class="parent-section">
+        <h3>Tekeningen</h3>
+        <button id="wipe-drawings" class="btn danger">Alle ingekleurde tekeningen wissen</button>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
